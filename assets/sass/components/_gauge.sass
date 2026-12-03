@@ -38,10 +38,16 @@
         stroke-width: $gauge-stroke-size
         stroke-linecap: round
 
+    // Weighed by the distance to draw, so every gauge draws at the same speed:
+    // $gauge-duration for a full circle, --gauge-progress (0 to 100) set by
+    // hugolify-theme's commons/gauge.html, a full circle without it.
+    // $gauge-duration-min keeps a short arc visible. clamp(), not max(): LibSass
+    // would read max() as its own function.
     @media (prefers-reduced-motion: no-preference)
         &.show
             .circle
-                animation: progress 1s ease-out forwards
+                animation: progress $gauge-duration ease-out forwards
+                animation-duration: clamp(#{$gauge-duration-min}, calc(#{$gauge-duration} * var(--gauge-progress, 100) / 100), #{$gauge-duration})
 
     figcaption
         align-items: center
