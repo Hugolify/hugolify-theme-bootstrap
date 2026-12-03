@@ -14,14 +14,9 @@ module:
     # Import Bootstrap 5
     - path: github.com/gohugoio/hugo-mod-bootstrap-scss/v5
 
-    # Import Bootstrap icons
-    - path: github.com/twbs/icons
-      ignoreConfig: true
-      mounts:
-        - source: font/fonts
-          target: static/assets/fonts/bootstrap-icons
-        - source: font/bootstrap-icons.scss
-          target: assets/scss/bootstrap-icons/bootstrap-icons.scss
+    # No icon module: the project imports hugolify-theme-icons, as with
+    # hugolify-theme-design-system (see README, "Icons"). The glyphs this
+    # module paints itself live in assets/sass/abstracts/_icons.default.scss.
 
 # Params
 params:

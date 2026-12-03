@@ -20,17 +20,22 @@
         object-fit: cover
         width: 100%
 
-@mixin icon($icon: "")
-    @if $icon != "" and variable-exists(icons-map)
-        content: map-get($icons-map, $icon)
-    display: inline-block
-    font-family: $font-family-icons
-    font-style: normal
-    font-variant: normal
-    font-weight: normal
-    line-height: 1
-    text-transform: none
-    vertical-align: -0.125em
+// A glyph of $icons-map (abstracts/_icons.default.scss) on a pseudo-element,
+// painted as a mask in currentColor. Sized in em, so the caller's font-size
+// sets its size as it did for the former Bootstrap Icons font. A name missing
+// from the map draws nothing: no content, no pseudo-element.
+@mixin icon($icon)
+    @if map-has-key($icons-map, $icon)
+        background-color: currentColor
+        content: ""
+        display: inline-block
+        flex-shrink: 0
+        height: 1em
+        mask: escape-svg(map-get($icons-map, $icon)) center / contain no-repeat
+        vertical-align: -0.125em
+        width: 1em
+    @else if length($icons-map) > 0
+        @warn "icon(#{$icon}): no such glyph in $icons-map, add it with $icons-map-site"
 
 @mixin more
     @if variable-exists(icons-map)

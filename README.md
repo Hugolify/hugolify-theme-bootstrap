@@ -12,6 +12,7 @@ This module provides the CSS (Bootstrap 5 + SASS) and JavaScript (Bootstrap 5 + 
 
 - [Hugo extended](https://gohugo.io/installation/) >= 0.141.0
 - [hugolify-theme](https://github.com/hugolify/hugolify-theme) >= 2.0.0
+- [hugolify-theme-icons](https://github.com/hugolify/hugolify-theme-icons) for the icons, optional (see [Icons](#icons))
 
 ## Install
 
@@ -21,6 +22,7 @@ Edit `config/_default/module.yaml`, importing this module **before** hugolify-th
 imports:
   - path: github.com/hugolify/hugolify-theme-bootstrap
   - path: github.com/hugolify/hugolify-theme/v2
+  - path: github.com/hugolify/hugolify-theme-icons # Lucide and Simple Icons
 ```
 
 The first import wins, so this order is what lets the partials in `layouts/` override the theme's. They drop the native panel invokers (`popovertarget`, `commandfor`) hugolify-theme writes for the browser to open its panels: here `bootstrap/offcanvas.js` and `bootstrap/modal.js` open them, and both would act on the same click. With the theme imported first, those scripts still remove the invokers when the page loads, so the panels keep working with JavaScript, but not without.
@@ -133,19 +135,46 @@ assets/
     └── vendors/               # Additional vendors
 ```
 
-## Icon
+## Icons
 
-https://icons.getbootstrap.com
+This module imports no icon set, as with hugolify-theme-design-system: the project imports [hugolify-theme-icons](https://github.com/hugolify/hugolify-theme-icons) (see [Install](#install)). It renders the content icons (the `icon` shortcode, the blocks' `icon` fields), the social logos, the video play and pause button and the rating stars, as SVG masks that ship only the icons the site uses. Without it, those icons render nothing and the social links show as text.
 
-The full Bootstrap Icons font is served by default. To serve only the icons the site uses, `scripts/build-icons.mjs` builds a subset of the font (`static/assets/fonts/bootstrap-icons/`) and its SASS map (`assets/scss/bootstrap-icons/bootstrap-icons.scss`) in the project.
+Its default set is Lucide. A site whose content was written with Bootstrap Icons names (`geo-alt`, `envelope`) keeps them by adding the Bootstrap set and making it the default:
 
-The script ships with this module, in the Hugo module cache: a Hugo module cannot add npm scripts, so add this one to the project's `package.json`, it asks Hugo where the module is and runs the script from there:
-
-```json
-"build:icons": "node \"$(hugo config mounts | grep -o '\"dir\": *\"[^\"]*hugolify-theme-bootstrap[^\"]*\"' | head -1 | cut -d'\"' -f4)/scripts/build-icons.mjs\" && yarn build"
+```yaml
+# config/_default/module.yaml
+imports:
+  - path: github.com/hugolify/hugolify-theme-bootstrap
+  - path: github.com/hugolify/hugolify-theme/v2
+  - path: github.com/hugolify/hugolify-theme-icons
+  - path: github.com/hugolify/hugolify-theme-icons-bootstrap
 ```
 
-Its dependencies (`subset-font`, `js-yaml`) come with this module (`hugo mod npm pack && yarn install`). Run `yarn build:icons` again whenever the site uses a new icon, and commit the generated files.
+```yaml
+# config/_default/params.yaml
+icons:
+  set: bootstrap
+```
+
+### The module's own glyphs
+
+The arrows, chevrons, breadcrumb house, external link mark and other glyphs drawn on pseudo-elements, by this module and by the SASS of the Hugolify modules styled with it (the contact lines of hugolify-theme-persons, the place of hugolify-theme-jobs...), don't depend on that set. They are Bootstrap Icons drawings, painted as masks by `@include icon("<name>")` from the `$icons-map` of `assets/sass/abstracts/_icons.default.scss`. Sized in `em`, they follow the `font-size` of the element.
+
+A site adds or redraws a glyph in `assets/sass/abstracts/_variables-site.sass`, with any SVG:
+
+```sass
+$icons-map-site: ("bell": url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='...'/></svg>"))
+```
+
+or removes them all with `$icons-map: ()`.
+
+### Upgrading from 1.36 and earlier
+
+Up to 1.36, this module served the Bootstrap Icons font. A site upgrading:
+
+- imports hugolify-theme-icons, plus hugolify-theme-icons-bootstrap with `icons.set: bootstrap` to keep its icon names, as above;
+- removes the `build:icons` script from its `package.json`, and the files it generated: `static/assets/fonts/bootstrap-icons/` (otherwise still published) and `assets/scss/bootstrap-icons/bootstrap-icons.scss` (no longer read);
+- checks its own SASS: `@include icon()` only knows the names of `$icons-map` (others draw nothing and print a warning), and `$font-family-icons`, `$bootstrap-icons-map`, the `bi-*` classes and the font variants of `base/icons/` (material-icons, icomoon) are gone.
 
 ## Documentation
 

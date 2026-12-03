@@ -1,0 +1,33 @@
+// Star rating out of 5, fractional values included (4.8), from
+// hugolify-theme commons/rating.html. Ported from @uncinq/css-components
+// rating.css, the design system's.
+//
+//   div.rating
+//     span.rating-star    (x5, style="--rating-fill: 0 to 100%")
+//       .icon             (solid:star, painted as a mask by hugolify-theme-icons)
+//     span.visually-hidden
+//
+// The icon is a mask, so its background is what shows through the glyph: a
+// hard-stop gradient paints each star in the active colour up to its
+// --rating-fill and in the empty colour after it.
+.rating
+    --icon-size: #{$rating-size}
+    align-items: center
+    display: flex
+    gap: $rating-gap
+    justify-content: $rating-justify-content
+
+    // Centered above the quote, like the quote itself
+    .quote &
+        justify-content: center
+        margin-bottom: $spacer * .5
+
+.rating-star
+    display: flex
+
+    .icon
+        background: linear-gradient(to right, $rating-color-active var(--rating-fill, 0%), $rating-color-empty var(--rating-fill, 0%))
+
+        // RTL: stars fill from the right
+        &:dir(rtl)
+            scale: -1 1

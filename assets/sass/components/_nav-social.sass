@@ -1,14 +1,7 @@
-$socials: 'behance', 'bluesky', 'chat', 'discord', 'facebook', 'github', 'gitlab', 'google', 'instagram', 'linkedin', 'mastodon', 'messanger', 'pinterest', 'slack', 'threads', 'twitch', 'twitter', 'vimeo', 'whatsapp', 'youtube'
-    
+// The logos come from hugolify-theme-icons (brand:<platform>, Simple Icons):
+// without it, the theme renders the links as text.
 .nav-social
     --bs-nav-link-padding-x: .75rem
-    @if variable-exists(icons-map)
-        @each $social in $socials
-            .#{$social}
-                a
-                    &::after
-                        content: none
-                    &::before
-                        @include icon($social)
-                    span
-                        display: none
+    // A logo link shows no external-link glyph after it (base/link)
+    a:has(.icon)::after
+        content: none
