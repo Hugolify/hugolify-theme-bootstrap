@@ -49,6 +49,9 @@ import './vendors/custom';
 {{ if .Site.Params.form.ajax }}
     import './features/form';
 {{ end }}
+{{ if .Site.Params.form.file.max_size }}
+    import './features/form-max-size';
+{{ end }}
 {{ if .Site.Params.map }}
     import './features/map';
 {{ end }}
