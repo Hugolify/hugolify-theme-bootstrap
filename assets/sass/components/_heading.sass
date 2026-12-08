@@ -26,9 +26,18 @@
         justify-content: space-between
         .surtitle
             flex-basis: 100%
+        // Under a hero holding the h1, the title of the list is an h2: it keeps
+        // the look of the h1 it stands for
+        h2
+            @include font-size($h1-font-size)
+        // Under such a hero, the button can stand alone: it keeps to the
+        // right, as next to a title
+        .btn-filter
+            margin-left: auto
 
     @include media-breakpoint-up(md)
-        h1
+        h1,
+        &-filter h2
             max-width: 80%
         h1 + .metas
             margin-top: .75rem
@@ -36,5 +45,6 @@
             @include more
 
     @include media-breakpoint-up(xl)
-        h1
+        h1,
+        &-filter h2
             max-width: 66.6666666667%
