@@ -18,9 +18,13 @@
                 max-height: 70%
                 max-width: 60%
                 object-fit: contain
+        // .ratio stretches its children: the icon of hugolify-theme-icons
+        // takes back its own size, a mask that would fill the box
         &-icon
             > .icon
+                height: var(--icon-size, 1em)
                 position: static
+                width: var(--icon-size, 1em)
     .content
         @extend .card-body
     .title,
