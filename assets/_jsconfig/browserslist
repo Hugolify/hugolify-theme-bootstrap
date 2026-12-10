@@ -1,0 +1,26 @@
+# Browser floors of hugolify-theme-bootstrap
+# https://github.com/browserslist/browserslist#readme
+#
+# Taken from Bootstrap 5.3 (twbs/bootstrap, .browserslistrc of v5.3.9).
+# Hugo exposes every file of assets/_jsconfig to PostCSS as a HUGO_FILE_*
+# variable: this one is HUGO_FILE_BROWSERSLIST, and the module's
+# postcss.config.cjs points BROWSERSLIST_CONFIG at it.
+# Only autoprefixer reads this list.
+#
+# BROWSERSLIST_CONFIG takes precedence over a project .browserslistrc, which is
+# then ignored. To override, ship assets/_jsconfig/browserslist in the project
+# (or in a module imported before this one): the first file found wins, like
+# any asset.
+#
+# Edge has no floor of its own: it is covered by "last 2 major versions".
+
+>= 0.5%
+last 2 major versions
+not dead
+Chrome >= 60
+Firefox >= 60
+Firefox ESR
+iOS >= 12
+Safari >= 12
+not Explorer <= 11
+not kaios <= 2.5

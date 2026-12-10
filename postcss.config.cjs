@@ -27,12 +27,17 @@
  * To override, add a postcss.config.cjs at the project root: Hugo mounts it in
  * assets/_jsconfig too, and the project's assets come first.
  *
- * autoprefixer reads the project's .browserslistrc (browserslist defaults
- * without one). PostCSS runs from the project root, so ./hugo_stats.json is the
- * project's file.
+ * autoprefixer takes its browser floors from the module itself
+ * (assets/_jsconfig/browserslist, exposed by Hugo as HUGO_FILE_BROWSERSLIST):
+ * a project .browserslistrc is ignored and can be deleted. PostCSS runs from
+ * the project root, so ./hugo_stats.json is the project's file.
  */
 
 /* eslint-disable no-undef */
+if (process.env.HUGO_FILE_BROWSERSLIST) {
+  process.env.BROWSERSLIST_CONFIG ??= process.env.HUGO_FILE_BROWSERSLIST;
+}
+
 module.exports = {
   plugins: [
     require('autoprefixer')(),
