@@ -1,10 +1,25 @@
+// The text and the media side by side from md. Since hugolify-theme v2.3.0
+// the core wraps them in .editorial, which is not a Bootstrap .row: it is made
+// one here. The .row of earlier templates keeps working.
 .block-editorial
-    .row
+    .editorial
+        @include make-row()
+        > *
+            @include make-col-ready()
+    .row,
+    .editorial
         align-items: center
         .content
             @extend .col-md-6
         .media
             @extend .col-md-6
+    // The title of the text starts at the edge of its column, like the text,
+    // where the heading of a block is centred from lg
+    .editorial .heading
+        align-items: flex-start
+        margin-left: 0
+        max-width: none
+        text-align: left
     h2, p
         text-wrap: balance
     .text:not(:last-child)
@@ -23,9 +38,10 @@
         margin-bottom: 0
         margin-top: 0
     &-rtl
-        .row
+        .row,
+        .editorial
             flex-direction: row-reverse
-    
+
     @include media-breakpoint-down(md)
         .media
             --bs-gutter-x: calc(#{$gutter-mobile} - (#{$grid-gutter-width} * .5) )

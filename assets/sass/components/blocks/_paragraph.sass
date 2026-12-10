@@ -1,4 +1,7 @@
-.block-paragraph
+// The paragraph block, and the paragraph list (hugolify-theme v2.65.0): the
+// same .paragraph, repeated in an .items grid. The inner rules are shared.
+.block-paragraph,
+.block-paragraph-list
     h2:last-child,
     .text p:last-child
         margin-bottom: 0
@@ -7,3 +10,22 @@
         @include margin-bottom($paragraph-margin-bottom)
     .btn
         @include button-variant($primary,$primary)
+
+// One paragraph under the other, or two side by side from md (ui.column, 1
+// or 2 in the admin)
+.block-paragraph-list
+    .items
+        @include make-row()
+        --bs-gutter-y: #{$grid-gutter-width}
+        > *
+            @include make-col-ready()
+    .items-2 > *
+        @include media-breakpoint-up(md)
+            @include make-col(6)
+    // A paragraph's own title starts at the edge of its column, like its
+    // text, where the heading of a block is centred from lg
+    .items .heading
+        align-items: flex-start
+        margin-left: 0
+        max-width: none
+        text-align: left
