@@ -21,6 +21,16 @@ footer[role="contentinfo"]
             .description
                 max-width: 80%
     .bottom
+        // The core puts .container and .row on one element. Bootstrap loads the
+        // grid after the containers, so the row's negative margins override the
+        // container's auto margins: center it again. The container already pads
+        // the content, so drop the gutter padding of its children.
+        > .container.row
+            margin-left: auto
+            margin-right: auto
+            > *
+                padding-left: 0
+                padding-right: 0
         .row
             justify-content: space-between
             padding-top: $grid-gutter-width
