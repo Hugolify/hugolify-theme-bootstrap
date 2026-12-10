@@ -1,7 +1,16 @@
+// The row of items: a carousel when the core asks for one, centred when the
+// blocks are ($block-align)
 .block-latest
-    .items > div
-        @include scroll-snap
-        justify-content: center
+    .items
+        @include scroll-snap-classes
+        @if $block-align == center
+            justify-content: center
+    // An aligned block moves its carousel too while it fits, and starts it at
+    // the edge once it overflows (safe), as the design system does
+    &.block-align-center .items
+        justify-content: safe center
+    &.block-align-end .items
+        justify-content: safe end
     
     &-list
         @include media-breakpoint-up(md)

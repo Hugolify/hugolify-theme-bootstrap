@@ -45,25 +45,50 @@
             margin-right: .5rem
             vertical-align: -0.25em
 
-@mixin scroll-snap
-    @include media-breakpoint-down(lg)
-        flex-wrap: nowrap
-        justify-content: flex-start
-        margin-left: -$gutter-mobile
-        margin-right: -$gutter-mobile
-        overflow: auto
-        scroll-snap-type: x mandatory
-        > *
-            --col-width: #{$scroll-snap-lg}
-            flex-basis: var(--col-width)
-            padding-left: $gutter-mobile
-            padding-right: 0
-            scroll-snap-align: start
-            width: var(--col-width)
-            &:last-child
-                flex-basis: calc(var(--col-width) + #{$gutter-mobile})
-                padding-right: $gutter-mobile
-                width: calc(var(--col-width) + #{$gutter-mobile})
+// A row of items that scrolls sideways below the $below breakpoint, where the
+// grid comes back; null scrolls at every width
+@mixin scroll-snap($below: lg)
+    @if $below
+        @include media-breakpoint-down($below)
+            @include scroll-snap-row
+    @else
+        @include scroll-snap-row
+
+// The carousel the core asks for on a row of items (func/SetScrollsnap of
+// hugolify-theme v2): scrollsnap at every width, scrollsnap-sm to -xl below a
+// rung of @uncinq/css-components (48, 64, 90 and 100rem), here the closest
+// Bootstrap breakpoint. Without one of these classes the row stays a grid.
+@mixin scroll-snap-classes
+    &.scrollsnap
+        @include scroll-snap(null)
+    &.scrollsnap-sm
+        @include scroll-snap(md)
+    &.scrollsnap-md
+        @include scroll-snap(lg)
+    &.scrollsnap-lg,
+    &.scrollsnap-xl
+        @include scroll-snap(xxl)
+
+// The scrolling row itself, for scroll-snap: its cards narrow on a tablet and
+// on a phone
+@mixin scroll-snap-row
+    flex-wrap: nowrap
+    justify-content: flex-start
+    margin-left: -$gutter-mobile
+    margin-right: -$gutter-mobile
+    overflow: auto
+    scroll-snap-type: x mandatory
+    > *
+        --col-width: #{$scroll-snap-lg}
+        flex-basis: var(--col-width)
+        padding-left: $gutter-mobile
+        padding-right: 0
+        scroll-snap-align: start
+        width: var(--col-width)
+        &:last-child
+            flex-basis: calc(var(--col-width) + #{$gutter-mobile})
+            padding-right: $gutter-mobile
+            width: calc(var(--col-width) + #{$gutter-mobile})
     @include media-breakpoint-down(md)
         > *
             --col-width: #{$scroll-snap-md}

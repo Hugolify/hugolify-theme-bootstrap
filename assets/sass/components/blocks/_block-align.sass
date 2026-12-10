@@ -1,0 +1,56 @@
+// .block-align-center, .block-align-end, .block-align-start: the alignment a
+// block asks for (ui.align, written by hugolify-theme v2), after
+// components/block-align.css of hugolify-theme-design-system.
+//
+// It holds at every width, over the default of $block-align
+// (blocks/_block.sass). The heading, the footing and its buttons follow it,
+// and from lg the row of items; the cards keep their own alignment, as they
+// do in the design system (--item-align).
+/*! purgecss start ignore */
+.block-align-center
+    .heading,
+    .footing
+        align-items: center
+        margin-left: auto
+        margin-right: auto
+        text-align: center
+        > .container
+            align-items: center
+        .cta
+            justify-content: center
+
+    // The columns come from the grid: an incomplete row only needs to be moved
+    @include media-breakpoint-up(lg)
+        .items
+            justify-content: center
+
+.block-align-end
+    .heading,
+    .footing
+        align-items: flex-end
+        margin-left: auto
+        margin-right: 0
+        text-align: right
+        > .container
+            align-items: flex-end
+        .cta
+            justify-content: flex-end
+
+    @include media-breakpoint-up(lg)
+        .items
+            justify-content: flex-end
+
+// Over the centring of $block-align: center, from lg
+.block-align-start
+    .heading,
+    .footing
+        align-items: flex-start
+        margin-left: 0
+        margin-right: 0
+        max-width: none
+        text-align: left
+        > .container
+            align-items: flex-start
+        .cta
+            justify-content: flex-start
+/*! purgecss end ignore */
