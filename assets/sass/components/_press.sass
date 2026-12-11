@@ -5,10 +5,9 @@ div.press
     --bs-card-spacer-y: #{$spacer}
     --bs-card-title-spacer-y: 0
     @extend .card
-    .metas
-        margin-bottom: $paragraph-margin-bottom
     .btn
         @include button-variant($primary,$primary)
+        margin-top: $paragraph-margin-bottom
 
     @include media-breakpoint-between(md, xxl)
         .metas
