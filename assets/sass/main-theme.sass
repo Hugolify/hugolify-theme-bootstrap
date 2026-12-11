@@ -1,5 +1,8 @@
 // Functions
-@import "abstracts/functions.default"
+// A partial with a dot in its name keeps its extension in @import: Hugo
+// resolves Sass imports itself (Dart Sass from Hugo v0.167.0) and adds no
+// extension to a name that already has a dot
+@import "abstracts/functions.default.sass"
 @import "abstracts/functions"
 
 // Variables
@@ -10,11 +13,11 @@
 @import "vendors/packages"
 
 // Hugolify default variables
-@import "abstracts/variables.default"
-@import "abstracts/icons.default"
+@import "abstracts/variables.default.sass"
+@import "abstracts/icons.default.scss"
 
 // Mixins
-@import "abstracts/mixins.default"
+@import "abstracts/mixins.default.sass"
 @import "abstracts/mixins"
 
 // Vendors

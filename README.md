@@ -10,7 +10,7 @@ This module provides the CSS (Bootstrap 5 + SASS) and JavaScript (Bootstrap 5 + 
 
 ## Requirements
 
-- [Hugo extended](https://gohugo.io/installation/) >= 0.141.0
+- [Hugo](https://gohugo.io/installation/) >= 0.141.0 and a Sass transpiler: from Hugo v0.170.0, [Dart Sass](https://gohugo.io/functions/css/sass/#dart-sass), the only one since then, installed on the machine and on the host (Netlify, Cloudflare Pages and GitHub Pages don't provide it); before, the extended edition of Hugo (LibSass)
 - [hugolify-theme](https://github.com/hugolify/hugolify-theme) >= 2.0.0
 - [hugolify-theme-icons](https://github.com/hugolify/hugolify-theme-icons) for the icons, optional (see [Icons](#icons))
 
