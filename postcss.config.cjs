@@ -31,12 +31,18 @@
  * (assets/_jsconfig/browserslist, exposed by Hugo as HUGO_FILE_BROWSERSLIST):
  * a project .browserslistrc is ignored and can be deleted. PostCSS runs from
  * the project root, so ./hugo_stats.json is the project's file.
+ *
+ * browserslist also looks for a browserslist-stats.json in every folder above
+ * the CSS, up to /. Node, run by Hugo with --permission, may not read outside
+ * the project: browserslist before 4.25.2 crashes on that ERR_ACCESS_DENIED.
+ * BROWSERSLIST_ROOT_PATH stops the search at the project root.
  */
 
 /* eslint-disable no-undef */
 if (process.env.HUGO_FILE_BROWSERSLIST) {
   process.env.BROWSERSLIST_CONFIG ??= process.env.HUGO_FILE_BROWSERSLIST;
 }
+process.env.BROWSERSLIST_ROOT_PATH ??= process.cwd();
 
 module.exports = {
   plugins: [
