@@ -27,6 +27,14 @@
  * To override, add a postcss.config.cjs at the project root: Hugo mounts it in
  * assets/_jsconfig too, and the project's assets come first.
  *
+ * To keep more selectors from PurgeCSS, no need to override: add them in
+ * assets/_jsconfig/purgecss.safelist.cjs in the project, which Hugo exposes as
+ * HUGO_FILE_PURGECSS_SAFELIST_CJS. They are added to the safelist below. The
+ * file exports an array (standard selectors) or an object with the lists of
+ * the PurgeCSS safelist option (standard, deep, greedy, keyframes, variables):
+ *   module.exports = ['word', /^char/];
+ *   module.exports = { standard: ['word'], deep: [/^lightbox/] };
+ *
  * autoprefixer takes its browser floors from the module itself
  * (assets/_jsconfig/browserslist, exposed by Hugo as HUGO_FILE_BROWSERSLIST):
  * a project .browserslistrc is ignored and can be deleted. PostCSS runs from
@@ -43,6 +51,34 @@ if (process.env.HUGO_FILE_BROWSERSLIST) {
   process.env.BROWSERSLIST_CONFIG ??= process.env.HUGO_FILE_BROWSERSLIST;
 }
 process.env.BROWSERSLIST_ROOT_PATH ??= process.cwd();
+
+const safelist = {
+  standard: [
+    'show',
+    'showing',
+    'hide',
+    'fade',
+    // Elements the scripts add after load, never in hugo_stats.json:
+    // the YouTube player of the IFrame API, the arrows of Splide
+    'iframe',
+    'svg',
+    /-backdrop$/,
+    /^is-/,
+    /^splide_/
+  ],
+  deep: [
+    /^tobii/
+  ]
+};
+
+// The project's own safelist, added to the module's (see the header)
+if (process.env.HUGO_FILE_PURGECSS_SAFELIST_CJS) {
+  const project = require(process.env.HUGO_FILE_PURGECSS_SAFELIST_CJS);
+  const lists = Array.isArray(project) ? { standard: project } : project;
+  for (const [name, list] of Object.entries(lists)) {
+    safelist[name] = [...(safelist[name] || []), ...list];
+  }
+}
 
 module.exports = {
   plugins: [
@@ -63,24 +99,7 @@ module.exports = {
         'role',
         'type'
       ],
-      safelist: {
-        standard: [
-          'show',
-          'showing',
-          'hide',
-          'fade',
-          // Elements the scripts add after load, never in hugo_stats.json:
-          // the YouTube player of the IFrame API, the arrows of Splide
-          'iframe',
-          'svg',
-          /-backdrop$/,
-          /^is-/,
-          /^splide_/
-        ],
-        deep: [
-          /^tobii/
-        ]
-      },
+      safelist,
       defaultExtractor: (content) => {
         // hugo_stats.json holds null tags/classes/ids until Hugo finishes
         // collecting stats (first build, or after a crashed build), so guard
