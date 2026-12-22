@@ -14,9 +14,11 @@
         .media
             @extend .col-md-6
     // The title of the text starts at the edge of its column, like the text,
-    // where the heading of a block is centred from lg
+    // where the heading of a block is centred from lg, and keeps the margin of
+    // a title rather than the spacing of a block heading
     .editorial .heading
         align-items: flex-start
+        margin-bottom: $headings-margin-bottom
         margin-left: 0
         max-width: none
         text-align: left

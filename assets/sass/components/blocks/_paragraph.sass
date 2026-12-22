@@ -10,6 +10,12 @@
         @include margin-bottom($paragraph-margin-bottom)
     .btn
         @include button-variant($primary,$primary)
+    // The title of a paragraph (.paragraph > .heading since hugolify-theme
+    // v2.65.0) keeps the margin of a title, not the spacing of a block heading
+    .paragraph .heading
+        margin-bottom: $headings-margin-bottom
+        &:last-child
+            margin-bottom: 0
 
 // One paragraph under the other, or two side by side from md (ui.column, 1
 // or 2 in the admin)
