@@ -57,6 +57,21 @@ Templates use framework-agnostic column classes mapped to Bootstrap via `$grid-c
 
 Changing `$grid-columns: 16` recalculates all column widths automatically.
 
+#### PurgeCSS
+
+The module provides the PostCSS config (`postcss.config.cjs`): PurgeCSS keeps the selectors found in `hugo_stats.json`. To keep the classes that the site's own scripts add after load, don't copy that config: list them in `assets/_jsconfig/purgecss.safelist.cjs`, they are added to the module's safelist.
+
+```js
+// An array of standard selectors...
+module.exports = ['word', /^char/];
+// ...or the lists of the PurgeCSS safelist option
+module.exports = { standard: ['word'], deep: [/^lightbox/] };
+```
+
+#### Animation
+
+With `animation: false`, the default, the animation CSS (`assets/sass/base/_animation.sass`) is left out, as its script. Requires hugolify-theme v2.89.0 or later, which passes the param to Sass: before, the CSS stays in.
+
 ### JavaScript
 
 Bootstrap components are opt-in via `params.yaml`. Each component is initialized on `js-*` CSS classes — no `data-bs-*` attributes needed in HTML:
@@ -75,7 +90,7 @@ bootstrap:
   toast: false
   tooltip: false
 
-animation: false # Load js and add data attributes
+animation: false # Load js and css, add data attributes
 carousel: true # Load splidejs
 map: true # Load leaflet
 parallax:
