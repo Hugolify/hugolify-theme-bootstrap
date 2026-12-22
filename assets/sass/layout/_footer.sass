@@ -39,8 +39,13 @@ footer[role="contentinfo"]
     .information
         p:last-child
             margin-bottom: 0
-        p + p
+        p + p,
+        p + .text
             margin-top: $nav-link-padding-y
+        // Its text, a .text since hugolify-theme v2 (commons/text.html), is no
+        // column of .top: no top padding below md
+        .text
+            padding-top: 0
         .btn
             --bs-btn-color: #{$footer-color}
             --bs-btn-hover-color: #{$footer-color}
