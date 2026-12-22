@@ -50,10 +50,15 @@ module.exports = {
     require('@fullhuman/postcss-purgecss')({
       mode: 'all',
       content: ['./hugo_stats.json'],
+      // hugo_stats.json records no attribute: data-anim is written by
+      // hugolify-theme (func/SetAnim.html), data-anim-show by the animation
+      // script once the element is in view (base/_animation.sass)
       dynamicAttributes: [
         'aria-current',
         'aria-hidden',
         'aria-expanded',
+        'data-anim',
+        'data-anim-show',
         'href',
         'role',
         'type'
@@ -64,6 +69,10 @@ module.exports = {
           'showing',
           'hide',
           'fade',
+          // Elements the scripts add after load, never in hugo_stats.json:
+          // the YouTube player of the IFrame API, the arrows of Splide
+          'iframe',
+          'svg',
           /-backdrop$/,
           /^is-/,
           /^splide_/
