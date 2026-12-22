@@ -72,6 +72,10 @@ module.exports = { standard: ['word'], deep: [/^lightbox/] };
 
 With `animation: false`, the default, the animation CSS (`assets/sass/base/_animation.sass`) is left out, as its script. Requires hugolify-theme v2.89.0 or later, which passes the param to Sass: before, the CSS stays in.
 
+#### CookieConsent
+
+With `cookie_banner.enable` and `cookie_banner.cookieconsent.enable`, the CookieConsent panels take the Bootstrap variables of the site (`assets/sass/vendors/_cookieconsent.scss`). Without them, this CSS is left out. Requires hugolify-theme v2.90.0 or later, which passes the state to Sass.
+
 ### JavaScript
 
 Bootstrap components are opt-in via `params.yaml`. Each component is initialized on `js-*` CSS classes — no `data-bs-*` attributes needed in HTML:

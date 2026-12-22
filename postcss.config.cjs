@@ -66,7 +66,11 @@ const safelist = {
     /^is-/,
     /^splide_/
   ],
+  // A selector is kept whole when one of its parts matches: the panels the
+  // CookieConsent script writes in #cc-main after load, only compiled with
+  // CookieConsent on (vendors/_cookieconsent.scss), the lightbox
   deep: [
+    /^cc-main$/,
     /^tobii/
   ]
 };
