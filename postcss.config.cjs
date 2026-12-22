@@ -58,10 +58,10 @@ const safelist = {
     'showing',
     'hide',
     'fade',
-    // Elements the scripts add after load, never in hugo_stats.json:
-    // the YouTube player of the IFrame API, the arrows of Splide
+    // Elements the scripts add after load, never in hugo_stats.json: the
+    // YouTube player of the IFrame API (js/features/youtube.js), styled in
+    // components/_hero.sass
     'iframe',
-    'svg',
     /-backdrop$/,
     /^is-/,
     /^splide_/
