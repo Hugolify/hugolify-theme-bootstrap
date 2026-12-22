@@ -1,0 +1,30 @@
+{{/*  Legacy override of hugolify-theme commons/search/panel.html: the same
+      panel, with Bootstrap's inner markup around the content of a modal, see
+      commons/dialog.html here. Keep it in step with the theme's partial.
+
+      site.Params.search.layout          — drawer (default) or modal, CSS variant only
+      site.Params.search.drawer.position — start | end | top | bottom
+      site.Params.search.dialog.width    — any CSS length, e.g. 48rem  */}}
+{{- $classes := slice "main-search" }}
+{{- $width := "" }}
+{{- $modal := ne (site.Params.search.layout | default "drawer") "drawer" }}
+{{- if $modal }}
+  {{- $classes = $classes | append "modal" }}
+  {{- with site.Params.search.dialog }}{{ $width = .width }}{{ end }}
+{{- else }}
+  {{- $classes = $classes | append "drawer" }}
+  {{- with site.Params.search.drawer }}
+    {{- with .position }}{{ $classes = $classes | append (print "drawer-" .) }}{{ end }}
+  {{- end }}
+{{- end }}
+<dialog class="{{ delimit $classes ` ` }}"
+    id="mainSearch"
+    aria-labelledby="searchLabel"
+    closedby="any"
+    {{- if $modal }} tabindex="-1"{{ end }}
+    {{- with $width }} style="--modal-max-width: {{ . }};"{{ end }}>
+  {{- if $modal }}<div class="modal-dialog modal-dialog-scrollable"><div class="modal-content">{{ end }}
+  {{ partialCached "commons/search/panel/header.html" . }}
+  {{ partial "commons/search/panel/content.html" . }}
+  {{- if $modal }}</div></div>{{ end }}
+</dialog>

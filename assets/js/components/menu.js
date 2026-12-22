@@ -21,7 +21,11 @@ class Menu {
     if (!this.componentElm) {
       return;
     }
-    this.component = this.componentElm.dataset.component;
+    // data-component in the markup of hugolify-theme v1, the panel's class
+    // (commons/dialog.html) since v2
+    this.component =
+      this.componentElm.dataset.component ||
+      ['modal', 'drawer'].find((name) => this.componentElm.classList.contains(name));
     this.dropdowns = this.elm.querySelectorAll('[data-bs-toggle="dropdown"]');
     this.offset = this.elm.offsetHeight;
 

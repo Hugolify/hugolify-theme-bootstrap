@@ -6,16 +6,21 @@
 // job — they only leak the box properties Bootstrap leaves undeclared:
 // margin: auto and width/height: fit-content re-centre and shrink the panel,
 // and a medium border plus a .25em padding land on every side Bootstrap does
-// not set.
+// not set. The popover sheet also paints the panel with the system colours
+// (Canvas, CanvasText): a .modal has no background of its own, so a menu laid
+// out inline (header.expand) turns white over the header.
 //
-// Every value below is the CSS initial value, so the reset is a no-op on a bare
-// element and only ever undoes the UA sheet. :where() keeps it at zero
+// Every value below is the CSS initial value (color inherits, as it would
+// without the UA rule), so the reset is a no-op on a bare element and only
+// ever undoes the UA sheet. :where() keeps it at zero
 // specificity: .offcanvas-*, .modal-* and the host components still own the
 // placement. The leading * is only there because the indented syntax reads a
 // line starting with ":" as a property declaration.
 
 *:where(.drawer, .modal)
+    background-color: transparent
     border: 0
+    color: inherit
     height: auto
     inset: auto
     margin: 0
