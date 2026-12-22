@@ -1,20 +1,28 @@
+// The row of items: a list since hugolify-theme v2.34.0 (ul.items > li), divs
+// before, a carousel when the core asks for one (func/SetScrollsnap), never
+// with a single column
 .block-informations
     .items
         @include make-row()
         --bs-gutter-y: #{$grid-gutter-width}
         justify-content: center
+        list-style: none
+        margin-bottom: 0
+        padding-left: 0
         text-align: center
+        > li,
         > div
             @include make-col-ready()
 
         @for $i from 2 through 6
             &-#{$i}
+                > li,
                 > div
                     @include media-breakpoint-up(lg)
                         @include make-col($grid-columns / $i)
-        
+
         &:not(.items-1)
-            @include scroll-snap
+            @include scroll-snap-classes
 
     .item
         --bs-card-spacer-y: 1.5rem
