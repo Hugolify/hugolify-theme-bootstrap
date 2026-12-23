@@ -8,31 +8,31 @@
         margin-top: 0
 
     @include media-breakpoint-up(md)
-        &-start
+        &.block-start
             .heading
                 align-items: flex-start
                 margin-left: 0
                 text-align: left
 
-        &-end
+        &.block-end
             .heading
                 align-items: flex-end
                 margin-right: 0
                 text-align: right
-        &-full
+        &.block-full
             figcaption
                 padding-left: $grid-gutter-width
                 padding-right: $grid-gutter-width
 
     @include media-breakpoint-down(md)
-        &-large,
-        &-container
+        &.block-large,
+        &.block-container
             figure
                 margin-left: - $gutter-mobile
                 margin-right: - $gutter-mobile
-        &-large,
-        &-container,
-        &-full
+        &.block-large,
+        &.block-container,
+        &.block-full
             figcaption
                 padding-left: $gutter-mobile
                 padding-right: $gutter-mobile
