@@ -74,7 +74,7 @@ With `animation: false`, the default, the animation CSS (`assets/sass/base/_anim
 
 #### CookieConsent
 
-With `cookie_banner.enable` and `cookie_banner.cookieconsent.enable`, the CookieConsent panels take the Bootstrap variables of the site (`assets/sass/vendors/_cookieconsent.scss`). Without them, this CSS is left out. Requires hugolify-theme v2.90.0 or later, which passes the state to Sass.
+With `cookie_banner.enable` and `cookie_banner.cookieconsent.enable`, the CookieConsent panels take the Bootstrap variables of the site, font and link colour of the body included (`assets/sass/vendors/_cookieconsent.scss`). Without them, this CSS is left out. Requires hugolify-theme v2.90.0 or later, which passes the state to Sass.
 
 ### JavaScript
 

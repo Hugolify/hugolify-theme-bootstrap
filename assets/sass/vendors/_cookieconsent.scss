@@ -8,16 +8,20 @@
 
 $hugo-cookieconsent: map.get(meta.module-variables("hugo"), "cookieconsent");
 
-$toggle-knob-height: 23px;
-$toggle-knob-width: 50px;
-
 @if $hugo-cookieconsent == "true" {
   // The library's stylesheet comes after this one (footer/cookie-consent/
   // css.html) and sets its variables on :root and its rules from #cc-main:
-  // "html #cc-main" puts these over them. The script writes #cc-main after
-  // load, PurgeCSS keeps it whole (postcss.config.cjs, safelist.deep).
+  // "html #cc-main" puts these over them. It stays outside any cascade layer:
+  // this module sets no params.css.libs_layer, Bootstrap 5.3 has no layers
+  // and would win over every rule of the library in one. The script writes
+  // #cc-main after load, PurgeCSS keeps it whole (postcss.config.cjs,
+  // safelist.deep).
   html #cc-main {
     // With Bootstrap variables
+    // The library's own font stack otherwise, not the site's
+    --cc-font-family: var(--bs-body-font-family);
+    --cc-link-color: var(--bs-link-color);
+
     @if variable-exists(modal-content-bg) {
       --cc-bg: #{$modal-content-bg};
     } @else {
@@ -55,11 +59,12 @@ $toggle-knob-width: 50px;
     --cc-toggle-on-knob-bg: #{$input-bg};
     --cc-toggle-off-knob-bg: #{$input-bg};
 
-    --cc-toggle-enabled-icon-color: var(--cc-bg); // yes (v tick)
-    --cc-toggle-disabled-icon-color: var(--cc-bg); // no (x tick)
-
-    --cc-toggle-arrow-bg: #{darken($light, 10)}; // New variable
-    --cc-toggle-arrow-color: #{$input-color}; // New variable
+    // Arrow of an expandable section: the library paints it with
+    // --cc-toggle-readonly-bg and --cc-btn-secondary-color. These two names
+    // come from orestbida/cookieconsent#776; the "Arrow toggle" rules below
+    // apply them until a release of the library reads them.
+    --cc-toggle-arrow-bg: #{darken($light, 10)};
+    --cc-toggle-arrow-color: #{$input-color};
 
     --cc-toggle-readonly-bg: #{$input-disabled-bg};
     --cc-toggle-readonly-knob-bg: #{$input-bg};
@@ -72,21 +77,15 @@ $toggle-knob-width: 50px;
     --cc-cookie-category-block-hover-bg: #{darken($light, 2)};
     --cc-cookie-category-block-hover-border: #{darken($border-color, 2)};
     --cc-cookie-category-expanded-block-bg: transparent;
-    --cc-cookie-category-expanded-block-hover-bg: #{$border-color}; // Wrong variable
-    --cc-cookie-category-expanded-block-border-bg: #{$border-color}; // New variable
+    // Despite its name, the library uses it as the border of an expanded
+    // section
+    --cc-cookie-category-expanded-block-hover-bg: #{$border-color};
 
     --cc-overlay-bg: #{rgba($modal-backdrop-bg, $modal-backdrop-opacity)};
-    --cc-webkit-scrollbar-bg: var(--cc-section-category-border);
-    --cc-webkit-scrollbar-hover-bg: var(--cc-btn-primary-hover-bg);
 
     --cc-footer-bg: var(--cc-btn-secondary-bg);
     --cc-footer-color: var(--cc-secondary-color);
     --cc-footer-border-color: #{$border-color};
-
-    // Fix libsass calc
-    .section__toggle:checked ~ .toggle__icon .toggle__icon-circle {
-      transform: translateX(calc(#{$toggle-knob-width} - #{$toggle-knob-height}));
-    }
 
     .pm__title {
       @include font-size($h5-font-size);
