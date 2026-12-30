@@ -1,0 +1,78 @@
+// Block colour themes — .block-<name>, emitted from the ui.theme param of a
+// block (hugolify-theme, func/GetBlockClasses.html).
+//
+// Port of components/block-theme.css (hugolify-theme-design-system): the same
+// seven names, each one taking its colour from $block-themes and its text
+// colour from Bootstrap's color-contrast(), as components/_hero-theme.sass.
+//
+// The cards keep the ground they have on the page, and take back its heading
+// and link colours: the design system lays them on a veil of the block's text
+// colour, but here a card sets its own colours, an image under white text
+// included, and would lose its contrast.
+//
+// --bs-body-color stays the page's: the form fields read it, on their own
+// ground.
+//
+// Imported after every block: these selectors and the ones they override can
+// carry the same specificity, so source order is what decides.
+
+@each $name, $color in $block-themes
+    $on: color-contrast($color)
+
+    .block-#{$name}
+        --bs-heading-color: #{$on}
+        --bs-link-color: #{$on}
+        --bs-link-color-rgb: #{to-rgb($on)}
+        --bs-link-hover-color: #{$on}
+        --bs-link-hover-color-rgb: #{to-rgb($on)}
+        background-color: $color
+        color: $on
+
+        // Colours the components set from a SASS variable
+        .blockquote-footer,
+        .credit,
+        .credit a,
+        .surtitle,
+        .timeline .surtitle,
+        blockquote,
+        blockquote + figcaption,
+        blockquote + figcaption cite ~ a
+            color: inherit
+        .timeline::before,
+        .timeline li::before
+            background-color: currentColor
+        .splide__pagination__page.is-active
+            background: currentColor
+        // On the ground of the page, their summary included
+        details
+            color: $body-color
+
+        .card,
+        details
+            @if $headings-color and $headings-color != inherit
+                --bs-heading-color: #{$headings-color}
+            @else
+                --bs-heading-color: initial
+            --bs-link-color: #{$link-color}
+            --bs-link-color-rgb: #{to-rgb($link-color)}
+            --bs-link-hover-color: #{$link-hover-color}
+            --bs-link-hover-color-rgb: #{to-rgb($link-hover-color)}
+
+        // The buttons are painted in $primary: the accent itself, and hard to
+        // tell from a ground close to it. They take the text colour there.
+        @if $name == "accent" or contrast-ratio($color, $primary) < 3
+            .cta .btn:first-of-type
+                @include button-variant($on, $on, $color)
+            .cta .btn + .btn
+                @include button-outline-variant($on)
+                --bs-btn-bg: transparent
+
+        // As .block-bg: the last block of the page meets the footer
+        main:has(> &:last-child)
+            padding-bottom: 0
+        main > &:last-child
+            @include padding-bottom($global-spacing-double)
+
+    // One ground, one space between two blocks of the same theme
+    .block-#{$name} + .block-#{$name}
+        padding-top: 0

@@ -57,6 +57,17 @@ Templates use framework-agnostic column classes mapped to Bootstrap via `$grid-c
 
 Changing `$grid-columns: 16` recalculates all column widths automatically.
 
+#### Block and hero themes
+
+The `ui.theme` of a block, or of a hero, takes the names of hugolify-theme-design-system: `accent`, `black`, `dark`, `highlight`, `light`, `neutral` and `white`. Each one is a SASS variable, and the text colour follows with `color-contrast()`:
+
+```sass
+$light: #f9f6d9
+$accent: #c2410c
+```
+
+`$block-themes` and `$hero-themes` hold the lists. The cards of a themed block keep their own ground. `.block-bg`, the `background: true` of v1, still works.
+
 #### PurgeCSS
 
 The module provides the PostCSS config (`postcss.config.cjs`): PurgeCSS keeps the selectors found in `hugo_stats.json`. To keep the classes that the site's own scripts add after load, don't copy that config: list them in `assets/_jsconfig/purgecss.safelist.cjs`, they are added to the module's safelist.
