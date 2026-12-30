@@ -1,6 +1,11 @@
 .nav-language
     .dropdown-toggle
         @extend .small
+        // Stretched over the whole item: the current language opens the menu too
+        &::before
+            content: ''
+            inset: 0
+            position: absolute
     .dropdown-menu
         @extend .dropdown-menu-lg-end
         a
